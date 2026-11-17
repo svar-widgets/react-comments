@@ -14,7 +14,7 @@ function UserIcon({
 }) {
   const firstLetters = useMemo(
     () =>
-      data.name
+      (data.name || '')
         .split(' ')
         .map((name) => name[0])
         .join(''),

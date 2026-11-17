@@ -27,7 +27,7 @@ function TextArea(props) {
   onClickRef.current = useCallback(
     (value) => {
       if (!value) return;
-      onPost && onPost({ value });
+      onPost?.({ value });
       setValue('');
       if (areaRef.current) areaRef.current.focus();
     },

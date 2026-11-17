@@ -42,7 +42,7 @@ export default function Component() {
       <div style={{ margin: '20px', maxWidth: '700px', marginTop: '40px' }}>
         <React.Fragment key={render}>
           {lang === 'de' ? (
-            <Locale words={{ ...de, deCore }}>
+            <Locale words={{ ...de, ...deCore }}>
               <Comments
                 focus={true}
                 value={data}
@@ -52,7 +52,7 @@ export default function Component() {
               />
             </Locale>
           ) : lang === 'cn' ? (
-            <Locale words={{ ...cn, cnCore }}>
+            <Locale words={{ ...cn, ...cnCore }}>
               <Comments
                 focus={true}
                 value={data}

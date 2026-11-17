@@ -10,8 +10,7 @@ export default function Common({
   format = 'text',
   author,
   edit,
-  onPost: onPost,
-  onCancel: onCancel,
+  onPost,
 }) {
   const BoxRender = useMemo(
     () => (typeof render === 'string' ? messages[render] : render),
@@ -26,12 +25,7 @@ export default function Common({
   return (
     <BoxRender owned={owned} edit={edit} author={author} date={date}>
       {edit && edit === owned ? (
-        <TextArea
-          focus={true}
-          onPost={onPost}
-          onCancel={onCancel}
-          value={content}
-        />
+        <TextArea focus={true} onPost={onPost} value={content} />
       ) : (
         <TextRender content={content} />
       )}

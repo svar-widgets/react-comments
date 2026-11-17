@@ -1,3 +1,10 @@
+## 2.6.2
+
+### Fixes
+
+- Avatars with hex or rgb colors always get light text, even on bright backgrounds
+- Changing `render` or `format` doesn't update the comments already shown
+
 ## 2.6.1
 
 - Using React Core v2.6.1

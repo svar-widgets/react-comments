@@ -55,7 +55,7 @@ export default function Layout(props) {
       if (!u.color)
         return {
           ...u,
-          color: 'hsl(' + getColor(u.id + u.name) + ', 100%, 85%)',
+          color: 'hsl(' + getColor(`${u.id}${u.name}`) + ', 100%, 85%)',
         };
       return u;
     });
@@ -106,7 +106,7 @@ export default function Layout(props) {
     if (onChange) {
       const res = onChange({ value: nextValue, comment, action: 'add' });
       if (res && typeof res === 'object') {
-        if (res.then) {
+        if ('then' in res) {
           res.then((data) => {
             updateAfter(comment.id, data);
           });
@@ -128,7 +128,7 @@ export default function Layout(props) {
   function remove(id) {
     const nextValue = (rawData || []).filter((d) => d.id !== id);
     setRawData(nextValue);
-    onChange && onChange({ value: nextValue, id, action: 'delete' });
+    onChange?.({ value: nextValue, id, action: 'delete' });
   }
 
   function update(id, content) {
@@ -140,11 +140,7 @@ export default function Layout(props) {
       } else return d;
     });
     setRawData(nextValue);
-    onChange && onChange({ value: nextValue, id, action: 'update', comment });
-  }
-
-  function cancelUpdate() {
-    setEdit(null);
+    onChange?.({ value: nextValue, id, action: 'update', comment });
   }
 
   function handleActionMenu(ev) {
@@ -152,7 +148,7 @@ export default function Layout(props) {
 
     if (!action) return;
 
-    onAction && onAction({ action: 'menu-clicked' });
+    onAction?.({ action: 'menu-clicked' });
 
     switch (action.id) {
       case 'edit-comment':
@@ -213,7 +209,6 @@ export default function Layout(props) {
               format={format}
               edit={edit}
               onPost={(ev) => update(edit, ev.value)}
-              onCancel={cancelUpdate}
             />
           </div>
           {!readonly && !edit && (

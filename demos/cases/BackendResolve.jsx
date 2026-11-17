@@ -30,7 +30,6 @@ function BackendResolve() {
       </div>
       <div className="wx-ntGV3sif comments">
         <Comments
-          url={url}
           value={id}
           onData={(v) => url.get(v)}
           onChange={({ action, comment, id, originalValue: v }) =>

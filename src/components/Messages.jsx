@@ -2,15 +2,7 @@ import { useMemo } from 'react';
 import Message from './messages/Common.jsx';
 import './Messages.css';
 
-function Messages({
-  data,
-  render = 'blocks',
-  format,
-  author,
-  edit,
-  onPost,
-  onCancel,
-}) {
+function Messages({ data, render, format, author, edit, onPost }) {
   const css = useMemo(
     () => (typeof render === 'string' ? render : 'blocks'),
     [render],
@@ -29,7 +21,6 @@ function Messages({
           edit={edit}
           format={message.format || format}
           onPost={onPost}
-          onCancel={onCancel}
         />
       ))}
     </div>
