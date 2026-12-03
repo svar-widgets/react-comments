@@ -1,6 +1,6 @@
 {
   "name": "@svar-ui/react-comments",
-  "version": "2.6.2",
+  "version": "2.6.4",
   "description": "Lightweight React component for adding a modern-looking comments section to your app",
   "productTag": "comments",
   "type": "module",
@@ -27,7 +27,10 @@
     "lint": "eslint . --report-unused-disable-directives",
     "preview": "vite preview",
     "prepare": "husky",
-    "prettier": "prettier --write ./src/ ./demos/"
+    "prettier": "prettier --write ./src/ ./demos/ ./tests/",
+    "test": "tests/run.sh",
+    "test:refs": "TARGET=svelte tests/run.sh",
+    "test:start": "vite --config tests/vite.config.js --open"
   },
   "exports": {
     ".": {
@@ -54,13 +57,13 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@svar-ui/comments-locales": "2.6.2",
-    "@svar-ui/core-locales": "2.6.2",
+    "@svar-ui/comments-locales": "2.6.3",
+    "@svar-ui/core-locales": "2.6.3",
     "@svar-ui/lib-data-provider": "1.7.4",
     "@svar-ui/lib-dom": "0.14.2",
     "@svar-ui/lib-state": "1.10.1",
-    "@svar-ui/react-core": "2.6.2",
-    "@svar-ui/react-menu": "2.6.2"
+    "@svar-ui/react-core": "2.6.4",
+    "@svar-ui/react-menu": "2.6.4"
   },
   "homepage": "https://svar.dev/react/core/",
   "repository": {

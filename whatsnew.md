@@ -1,3 +1,9 @@
+## 2.6.4
+
+### Fixes
+
+- Buttons below the comment input get the wrong padding and font weight
+
 ## 2.6.2
 
 ### Fixes

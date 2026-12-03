@@ -32,7 +32,7 @@ export default function Component() {
           options={langs}
           value={lang}
           onChange={({ value }) => setLang(value)}
-        />
+        />{' '}
         <Segmented
           options={options}
           value={render}
